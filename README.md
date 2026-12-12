@@ -7,7 +7,7 @@ May Chen - 322780511
 
 ## Exercise 1: Repartitioning (`repartition(5)`)
 
-### Q1. Updated Code
+### Q1
 Added `.repartition(5)` after `reduceByKey` to redistribute the dataset across 5 partitions before filtering and ordering:
 
 ```python
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     print("--------------------------------------------")
 ```
 
-### Q2. Spark History UI – Completed Stages (5/5 Tasks)
+### Q2
 By default, Spark created 3 tasks (matching the 3 input files). Adding `.repartition(5)` triggered a shuffle stage (`coalesce`), resulting in **5/5 tasks** in the final `takeOrdered` stage:
 
 ![Exercise 1 - 5 Tasks in Spark UI](ex1.png)
@@ -42,8 +42,7 @@ By default, Spark created 3 tasks (matching the 3 input files). Adding `.reparti
 
 ## Exercise 2: Distinct Word Count & Caching (`.cache()`)
 
-### Q1. Updated Code
-Added `.cache()` immediately after `reduceByKey` (and prior to filtering words with length > 5) so that the aggregated word-count RDD is persisted in memory and reused without recomputing from HDFS for both `takeOrdered` and `all_counts.count()`:
+### Q1
 
 ```python
 import sys
@@ -71,7 +70,7 @@ if __name__ == "__main__":
     print("Total distinct words:", all_counts.count())
 ```
 
-### Q2. Terminal Output (`Total distinct words: 77928`)
+### Q2. (`Total distinct words: 77928`)
 The second job (`count`) completed in `0.23s` by reading directly from the cached RDD in memory:
 
 ![Exercise 2 - Total Distinct Words](ex2.png)
@@ -80,17 +79,16 @@ The second job (`count`) completed in `0.23s` by reading directly from the cache
 
 ## Exercise 3: Reading Input Directly from Amazon S3 (`s3a://`)
 
-### Q1. DAG Visualization & Stages Reading from S3
-Updated `sc.textFile("s3a://" + sys.argv[1])` and ran `spark-submit spark-word-count.py books-123456789/`:
+### Q1. 
 
 ![Exercise 3 - S3 DAG Visualization](ex3.png)
 
 ---
 
-## Exercise 4: Finding the Longest Word using `reduce()`
+## Exercise 4:
 
-### Q1. Updated Code
-Stripped trailing commas and periods using `.rstrip(",.")`, filtered strictly alphabetic words using `.isalpha()` (excluding hyphenated words and punctuation), and applied `.reduce()` to find the longest word:
+### Q1. 
+Stripped trailing commas and periods using `.rstrip(",.")`, filtered strictly alphabetic words using `.isalpha()`, and applied `.reduce()` to find the longest word:
 
 ```python
 import sys
@@ -120,10 +118,9 @@ if __name__ == "__main__":
 
 ---
 
-## Exercise 5: Finding the Line with the Most Words (`count_words_in_line.py`)
+## Exercise 5:
 
 ### Q1. Code (`count_words_in_line.py`)
-Mapped each line to a `(word_count, line_text)` tuple using `len(line.split())` and used `.reduce()` to identify the line containing the maximum number of words:
 
 ```python
 import sys
