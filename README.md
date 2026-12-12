@@ -1,8 +1,8 @@
 # Big Data Course – EX03 - Spark training 
 
-**Students:** 
-Shaked Halvitz - 318675857 
-May Chen - 322780511
+**Students:**
+- Shaked Halvitz - 318675857
+- May Chen - 322780511
 ---
 
 ## Exercise 1: Repartitioning (`repartition(5)`)
@@ -40,7 +40,7 @@ By default, Spark created 3 tasks (matching the 3 input files). Adding `.reparti
 
 ---
 
-## Exercise 2: Distinct Word Count & Caching (`.cache()`)
+## Exercise 2: 
 
 ### Q1
 
@@ -77,7 +77,9 @@ The second job (`count`) completed in `0.23s` by reading directly from the cache
 
 ---
 
-## Exercise 3: Reading Input Directly from Amazon S3 (`s3a://`)
+
+
+## Exercise 3:
 
 ### Q1. 
 
